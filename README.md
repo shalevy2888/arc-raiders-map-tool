@@ -48,32 +48,40 @@ It features an intelligent CLI agent skill that can automatically fetch video tr
 
 ## Usage
 
-### 1. The Skill (Automated)
-This tool is designed to be used by an AI agent (like Gemini) via the `arc-raider-map` skill. The agent follows the instructions in `SKILL.md` to:
-1.  Analyze a video URL.
-2.  Fetch the transcript.
-3.  Find location coordinates.
-4.  Generate the map.
+### 1. Using with Gemini CLI (Recommended)
+This tool is optimized for use within the Gemini CLI. Once the project is set up, you can simply ask the agent to analyze a video.
 
-### 2. Manual Script Usage
-You can also run the individual scripts manually:
+**Example Prompts:**
+*   "Analyze the loot route in this video: `https://www.youtube.com/watch?v=...`"
+*   "Extract the route and map it for: `https://youtu.be/...`"
+*   "What are the best loot spots mentioned in this video? `URL`"
+
+The agent will automatically:
+1.  **Activate** the `arc-raider-map` skill.
+2.  **Fetch** the video transcript and summary.
+3.  **Identify** locations and map coordinates using OCR.
+4.  **Generate** a visual map with a route overlay and summary.
+5.  **Provide** a command to preview the result.
+
+### 2. Manual Script Usage (For Developers)
+You can also run the individual components manually:
 
 **Fetch a Transcript:**
 ```bash
 uv run --with youtube-transcript-api python3 .gemini/skills/arc-raider-map/scripts/get_transcript.py "VIDEO_URL"
 ```
 
-**Find Locations on Map:**
+**Find Locations on Map (OCR):**
 ```bash
 .venv/bin/python3 .gemini/skills/arc-raider-map/scripts/find_text.py .gemini/skills/arc-raider-map/maps/Dam_Battlegrounds.png "Control Tower" "Research"
 ```
 
-**Visualize Route:**
+**Generate Map Visualization:**
 ```bash
 .venv/bin/python3 .gemini/skills/arc-raider-map/scripts/visualize_route.py <MAP_PATH> <OUTPUT_PATH> '<JSON_DATA>'
 ```
 
-**Preview Result:**
+**Smart Preview (MacOS):**
 ```bash
 ./preview_at.sh <IMAGE_PATH>
 ```
