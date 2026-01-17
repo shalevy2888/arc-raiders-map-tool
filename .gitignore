@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+route_analysis/
+.gemini/tmp/
+dummy.pdf

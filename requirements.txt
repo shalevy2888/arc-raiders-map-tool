@@ -1,0 +1,5 @@
+easyocr
+torch
+torchvision
+Pillow
+youtube-transcript-api
